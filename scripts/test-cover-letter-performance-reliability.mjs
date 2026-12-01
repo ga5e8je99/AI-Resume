@@ -16,7 +16,7 @@ import { AICoverLetterClient } from '../app/lib/aiCoverLetterClient.ts';
 
 const { sign } = jwt;
 const BASE_URL = 'http://localhost:3000';
-const JWT_SECRET = process.env.JWT_SECRET || 'jobmatch_ats_ai_resume_super_secret_jwt_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'dev_only_jwt_secret_change_me_0123456789';
 
 let totalTests = 0;
 let passedTests = 0;

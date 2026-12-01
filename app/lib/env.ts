@@ -70,7 +70,7 @@ export function validateEnv(): EnvConfig {
   }
 
   // 2. JWT_SECRET validation
-  const jwtSecret = process.env.JWT_SECRET?.trim() || 'jobmatch_ats_ai_resume_super_secret_jwt_key_2026';
+  const jwtSecret = process.env.JWT_SECRET?.trim() || 'dev_only_jwt_secret_change_me_0123456789';
   if (isProd && onVercel) {
     if (
       !process.env.JWT_SECRET ||
@@ -84,7 +84,7 @@ export function validateEnv(): EnvConfig {
   }
 
   // 3. ADMIN_KEY validation
-  const adminKey = process.env.ADMIN_KEY?.trim() || 'GA138989@20102011f';
+  const adminKey = process.env.ADMIN_KEY?.trim() || 'dev-only-admin-key';
 
   // 4. ADMIN_EMAILS
   const adminEmailsRaw = process.env.ADMIN_EMAILS || 'admin@jobmatch.ai';

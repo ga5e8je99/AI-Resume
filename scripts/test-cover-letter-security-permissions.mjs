@@ -5,7 +5,7 @@
 
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = 'jobmatch_ats_ai_resume_super_secret_jwt_key_2026';
+const JWT_SECRET = 'dev_only_jwt_secret_change_me_0123456789';
 const BASE_URL = 'http://localhost:3000';
 
 function createToken(userId, email, name) {

@@ -1,10 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import { randomBytes } from 'crypto';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'jobmatch_ats_ai_resume_super_secret_jwt_key_2026';
+// Secrets must come from the environment. No real secret is hardcoded.
+// Outside production we use an obvious dev-only default; in production a missing
+// value falls back to a random per-process secret (sessions reset on restart and
+// admin-key login is effectively disabled) and a warning is logged.
+const IS_PROD = process.env.NODE_ENV === 'production';
 
-export const ADMIN_SECRET_KEY = process.env.ADMIN_KEY || 'GA138989@20102011f';
+function envSecret(name: string, devDefault: string): string {
+  const value = process.env[name]?.trim();
+  if (value) return value;
+  if (!IS_PROD) return devDefault;
+  console.warn(`[security] ${name} is not set in production; using a random per-process value.`);
+  return randomBytes(32).toString('hex');
+}
+
+const JWT_SECRET = envSecret('JWT_SECRET', 'dev_only_jwt_secret_change_me_0123456789');
+
+export const ADMIN_SECRET_KEY = envSecret('ADMIN_KEY', 'dev-only-admin-key');
 
 export interface AuthTokenPayload {
   userId: string;
