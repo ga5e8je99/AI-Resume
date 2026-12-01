@@ -32,6 +32,7 @@ export function getSmtpTransporter() {
   if (!user || !pass) return null;
   if (!smtpTransporter) {
     try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const nodemailer = require('nodemailer');
       smtpTransporter = nodemailer.createTransport({
         service: 'gmail',

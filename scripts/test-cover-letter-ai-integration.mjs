@@ -168,7 +168,7 @@ async function runTests() {
   try {
     const testToken = jwt.sign(
       { userId: 'usr_mvpabfxqsnc5', email: 'demo@jobmatch.ai', name: 'Alex Rivera (Demo)', role: 'user', isDemo: true },
-      process.env.JWT_SECRET || 'jobmatch_ats_ai_resume_super_secret_jwt_key_2026',
+      process.env.JWT_SECRET || 'dev_only_jwt_secret_change_me_0123456789',
       { expiresIn: '1h' }
     );
     const apiRes = await fetch('http://localhost:3000/api/cover-letter/generate', {
@@ -189,8 +189,8 @@ async function runTests() {
 
     // Security assertion: API response must NEVER leak secret keys
     const rawResString = JSON.stringify(apiData);
-    assert(!rawResString.includes('jobmatch_ats_ai_resume_super_secret_jwt_key_2026'), 'API response does not leak JWT secret');
-    assert(!rawResString.includes('GA138989@20102011f'), 'API response does not leak Admin key');
+    assert(!rawResString.includes('dev_only_jwt_secret_change_me_0123456789'), 'API response does not leak JWT secret');
+    assert(!rawResString.includes(process.env.ADMIN_KEY || 'dev-only-admin-key'), 'API response does not leak Admin key');
   } catch (err) {
     console.warn('Note: Local dev server was not reachable for Test 6, skipping live HTTP endpoint test:', err.message);
   }

@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 const { sign } = jwt;
 
 const BASE_URL = 'http://localhost:3000';
-const JWT_SECRET = process.env.JWT_SECRET || 'jobmatch_ats_ai_resume_super_secret_jwt_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'dev_only_jwt_secret_change_me_0123456789';
 
 // Helper to generate a valid user token
 function createTestToken(userId = 'usr_mvpabfxqsnc5', email = 'demo@jobmatch.ai', name = 'Alex Rivera (Demo)') {

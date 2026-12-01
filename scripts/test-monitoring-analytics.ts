@@ -132,7 +132,7 @@ async function runTests() {
       headers: {
         authorization: 'Bearer secret_token',
         cookie: 'jobmatch_token=jwt_xyz',
-        'x-admin-key': 'GA138989@20102011f',
+        'x-admin-key': process.env.ADMIN_KEY || 'dev-only-admin-key',
         'user-agent': 'Mozilla/5.0',
       },
       data: {
