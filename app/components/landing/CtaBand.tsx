@@ -91,7 +91,6 @@ export default function CtaBand({ onScanClick }: CtaBandProps) {
           className="text-center space-y-6"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-on-brand/15 text-on-brand text-xs font-mono font-semibold border border-on-brand/15">
-            <Sparkles className="w-3.5 h-3.5" />
             <span>{t('cta_band_eyebrow')}</span>
           </div>
 
