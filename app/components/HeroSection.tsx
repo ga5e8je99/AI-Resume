@@ -3,7 +3,6 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import {
   ArrowRight,
-  Sparkles,
   CheckCircle2,
   ShieldCheck,
   Globe,
@@ -240,7 +239,6 @@ export default function HeroSection({
           <div className="lg:col-span-6 text-start min-w-0">
             {/* Honest Eyebrow Pill */}
             <div className="hero-lcp-enter inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-soft)] border border-[var(--brand)]/20 text-[var(--brand)] text-xs font-semibold tracking-wide mb-4 max-w-full">
-              <Sparkles className="w-3.5 h-3.5 shrink-0 text-[var(--brand)]" aria-hidden="true" />
               <span className="truncate">{t('hero_eyebrow')}</span>
             </div>
 
