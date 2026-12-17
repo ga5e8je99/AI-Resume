@@ -1,3 +1,5 @@
+![Project cover](assets/cover.png)
+
 <div align="center">
 
 <!-- Animated Header Wave Banner -->
